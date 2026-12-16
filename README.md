@@ -13,9 +13,7 @@
 
 <p align="center">
   <a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a> &nbsp; · &nbsp;
-  Project page (coming soon) &nbsp; · &nbsp;
-  <a href="#models">Models</a> &nbsp; · &nbsp;
-  <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
+  Project Page (coming soon) &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
