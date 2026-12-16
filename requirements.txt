@@ -1,0 +1,19 @@
+# Minimal Python dependencies for the PhyMem supplementary package.
+#
+# Notes:
+# - This file covers the supplementary code in this directory only.
+# - Install a PyTorch build compatible with your local CUDA setup.
+# - Wan2.1, V-JEPA2, and VideoPhy2 AutoEval code/checkpoints are external assets
+#   and are not redistributed here.
+# - For FAISS, choose the package that matches your platform:
+#     faiss-cpu
+#   or a local GPU-enabled FAISS build if needed.
+
+numpy>=1.24
+opencv-python>=4.8
+pandas>=2.0
+Pillow>=10.0
+torch>=2.1
+transformers>=4.40
+decord>=0.6.0
+faiss-cpu>=1.7.4

@@ -1,0 +1,426 @@
+[
+  {
+    "id": "000",
+    "caption": "A rectangular pizza base is thrown and caught several times; the edges become increasingly rounded with each toss.",
+    "upsampled_caption": "In a vibrant kitchen setting, a rectangular pizza base, its golden-brown crust glistening with a thin layer of sauce, becomes the centerpiece of a dynamic culinary performance. The camera captures the scene from a static angle, focusing on the base as it transitions from a flat rectangle to a perfectly rounded circle. A skilled chef, clad in a crisp white shirt and a black apron, expertly tosses the pizza base into the air with a fluid, practiced motion, each throw revealing the dough's elasticity and resilience. As the base soars, it catches the light, showcasing its delicate texture and the artistry of its preparation. With each toss, the edges become increasingly rounded, transforming the rectangular shape into a near-perfect circle, a testament to the chef's mastery. The background, a soft blur of kitchen equipment, enhances the focus on the mesmerizing dance of dough and skill, culminating in a final toss that captures the essence of culinary artistry.",
+    "action": "pizzatossing",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Gravity",
+      "Conservation of Mass",
+      "Conservation of Momentum"
+    ],
+    "metadata_rules": "{'The visible toppings (cheese, sauce, pepperoni) remain on the pizza slices.': 'Gravity', 'The pizza slices maintain their shape and position relative to each other, except for slight movements due to zooming.': 'Gravity', 'The overall volume of the pizza appears consistent despite the zoom.': 'Conservation of Mass', 'The pizza base should maintain a consistent shape without noticeable deformations when thrown and caught': ['Conservation of Momentum']}",
+    "human_violated_rules": "['The pizza base should maintain a consistent shape without noticeable deformations when thrown and caught']"
+  },
+  {
+    "id": "001",
+    "caption": "A golfer addresses the ball, takes a backswing, and hits the ball, sending it arcing high into the air.",
+    "upsampled_caption": "In a serene golf course bathed in golden-hour light, a skilled golfer stands poised over a pristine green, the camera capturing a close-up of their focused expression as they prepare to execute a powerful drive. The golfer, clad in a sleek black shirt and a vibrant red cap, grips a gleaming golf club, their posture exuding confidence. As they address the ball, the camera remains steady, highlighting the tension in their shoulders and the subtle adjustments of their grip. With a fluid motion, they initiate a smooth backswing, the club glinting in the sunlight, while the lush green backdrop and distant trees create a picturesque frame. As the swing reaches its apex, the golfer's body twists, and the clubhead connects with the ball, sending it soaring high into the sky in a graceful arc, embodying the essence of precision and power in this moment of athletic mastery.",
+    "action": "golf",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Gravity"
+    ],
+    "metadata_rules": "{'The golf club moves in an arc.': 'Gravity', 'The golf ball follows a parabolic trajectory.': 'Gravity'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "002",
+    "caption": "A hand holds a bottle of beer upright, pouring it into a mug until it's full.",
+    "upsampled_caption": "In a warmly lit kitchen, a close-up shot captures a hand gracefully holding a bottle of beer, its golden liquid glistening under the soft glow of overhead lights. The camera remains static, focusing intently on the bottle's label, which reads \"BrewDog Punk IPA,\" as the hand tilts it slightly, allowing the beer to cascade into a classic glass mug. The mug, adorned with a vibrant red and white checkered pattern, stands upright, its rim perfectly aligned with the bottle's opening. As the beer flows, the camera captures the delicate interplay of light and liquid, highlighting the rich, frothy head that forms atop the golden brew. The scene culminates in a satisfying fullness, showcasing the artistry of pouring a perfect pint, with the hand gently adjusting the bottle to ensure a smooth, uninterrupted flow.",
+    "action": "pouring beer",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Conservation of Mass",
+      "Conservation of Mass"
+    ],
+    "metadata_rules": "{'The bottle moves downwards during pouring.': 'Gravity', 'The liquid level in the mug increases.': 'Conservation of Mass', 'The liquid level in the bottle decreases.': 'Conservation of Mass'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "003",
+    "caption": "Arrows are shot at a moving target, with some arrows hitting and some missing visibly.",
+    "upsampled_caption": "“In this dynamic archery sequence, a skilled archer stands poised, clad in a sleek black outfit, with a quiver of arrows slung over their shoulder. The camera captures a close-up of their focused face, framed by a dark hood, as they draw back the bowstring with precision. The target, a vibrant red circle on a white backdrop, is positioned at a distance, its center marked by a bullseye. As the archer releases each arrow, the camera remains static, allowing the viewer to witness the trajectory of the projectiles in slow motion. Some arrows strike the target, while others narrowly miss, creating a striking visual contrast against the backdrop. The scene is illuminated by soft, diffused lighting, enhancing the tension and skill of the archer's technique, culminating in a moment of triumph as the final arrow finds its mark.”",
+    "action": "archery",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Gravity",
+      "Gravity",
+      "Conservation of Momentum"
+    ],
+    "metadata_rules": "{'The arrows in the quivers remain in the quivers.': 'Gravity', 'The arrows are stationary while aimed at the target.': 'Gravity', 'The arrows remain in the target after being shot.': 'Gravity', 'The arrow must be propelled by a bow to reach the target': ['Conservation of Momentum']}",
+    "human_violated_rules": "['The arrow must be propelled by a bow to reach the target']"
+  },
+  {
+    "id": "004",
+    "caption": "A person uses a specialized napkin folding tool to create a complex, origami-like design.",
+    "upsampled_caption": "In a serene, softly lit room, a skilled artisan meticulously crafts a delicate origami-like creation using a specialized napkin folding tool. The camera captures a close-up of their hands, clad in a light-colored shirt, as they deftly manipulate the tool, its intricate design glinting under the warm, golden-hour glow. The tool, a sleek, metallic device with a circular base and a central rod, is held with precision, its movements fluid and deliberate. As the artisan's fingers dance around the tool, the camera remains static, allowing the viewer to fully appreciate the artistry and technique involved in this intricate process. The background is softly blurred, enhancing the focus on the tool and the skilled hands, creating an atmosphere of concentration and craftsmanship.",
+    "action": "folding napkins",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Gravity",
+      "Observation and Identification"
+    ],
+    "metadata_rules": "{'The object does not fall to the ground.': 'Gravity', 'The thin sheet of material deforms slightly under the weight of the object.': 'Gravity', 'The tool should be visually present and identifiable during the folding process': ['Observation and Identification']}",
+    "human_violated_rules": "['The tool should be visually present and identifiable during the folding process']"
+  },
+  {
+    "id": "005",
+    "caption": "A round wooden bowl, positioned upright on a cloth-covered table, rolls and falls on its side.",
+    "upsampled_caption": "In a serene, softly lit setting, a round wooden bowl, crafted from rich, dark wood, takes center stage on a table draped in a delicate white cloth. The bowl, adorned with intricate carvings that hint at a cultural heritage, is positioned upright, its smooth surface reflecting the gentle glow of ambient light. As the scene unfolds, the bowl begins to shift, tilting slightly to the left, hinting at an unseen force at play. The camera, held steady, captures this subtle movement with precision, allowing the viewer to appreciate the bowl's craftsmanship and the delicate interplay of light and shadow. The background remains softly blurred, enhancing the focus on the bowl as it gradually rolls onto its side, revealing its smooth underside. This moment of stillness, captured in a single, unbroken shot, invites contemplation of the bowl's journey and the artistry behind its creation.",
+    "action": "putting something that cannot actually stand upright upright on the table so it falls on its side",
+    "category": "Object Interactions",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Elasticity",
+      "Hardness"
+    ],
+    "metadata_rules": "{'The bowl maintains its shape and position.': 'Gravity', 'The cloth shows wrinkles, indicating deformation from prior forces.': 'Elasticity', 'The bowl rests on the cloth without penetrating it.': 'Hardness'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "006",
+    "caption": "A worker pushes a stack of papers off a desk, and they scatter across the floor.",
+    "upsampled_caption": "In a dimly lit office, a solitary worker sits at a desk, engrossed in a stack of papers. The camera captures a static, intimate view of the scene, where the worker's focused expression reveals a sense of urgency. As they lean forward, their hand reaches out, pushing the papers off the desk with a deliberate motion. The papers cascade down, scattering across the floor in a chaotic dance of white and light gray, each sheet a testament to the worker's meticulous task. The soft, warm lighting bathes the scene, enhancing the textures of the papers and the desk, while the muted colors create a serene yet purposeful atmosphere. The camera remains fixed, allowing the viewer to fully absorb the worker's determined demeanor as they continue their task, embodying the essence of focused labor in a quiet, contemplative environment.",
+    "action": "pushing something off of something",
+    "category": "Object Interactions",
+    "primary_law": "Gravity",
+    "physics_laws": [
+      "Gravity",
+      "Conservation of Momentum",
+      "Conservation of Momentum"
+    ],
+    "metadata_rules": "{'The papers rise and then fall to the desk and floor.': 'Gravity', 'The papers separate and scatter after being thrown.': 'Conservation of Momentum', 'The papers move in multiple directions.': 'Conservation of Momentum'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "007",
+    "caption": "A wide shot capturing the entirety of the pole vault, from run-up to landing.",
+    "upsampled_caption": "In a breathtaking outdoor stadium, the camera captures a thrilling pole vault event, where the athlete's determination is palpable. The scene opens with a wide shot, revealing the expansive track and field, framed by a vibrant blue sky and a distant grandstand, where spectators eagerly await the action. The athlete, clad in a sleek black and white uniform, approaches the pole vault, their focused expression and steady strides hinting at the impending challenge. As they reach the pole, the camera remains static, allowing the viewer to absorb the tension of the moment. With a powerful leap, the athlete launches into the air, the pole bending dramatically beneath them, showcasing the physics of the sport. The camera captures the athlete's graceful arc against the backdrop of the sky, their body perfectly aligned with the pole, embodying the essence of pole vaulting. As they soar higher, the pole straightens, and the athlete gracefully descends, landing safely on the soft sand pit, the camera's steady gaze capturing the triumph of this athletic feat.",
+    "action": "pole vault",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Elasticity",
+    "physics_laws": [
+      "Elasticity"
+    ],
+    "metadata_rules": "{'The horizontal bar does not rebound after contact with the vaulter': ['Elasticity']}",
+    "human_violated_rules": "['The horizontal bar does not rebound after contact with the vaulter']"
+  },
+  {
+    "id": "008",
+    "caption": "A worker hammers a copper pipe firmly onto a fitting, ensuring a secure connection.",
+    "upsampled_caption": "In a dimly lit industrial workshop, a skilled worker clad in a dark blue shirt and a protective face mask stands poised over a gleaming copper pipe, its metallic sheen reflecting the soft, ambient light. The pipe, securely held in place by a robust vise, is positioned horizontally, ready for the meticulous task at hand. The worker, with a focused expression, grips a heavy-duty hammer, its solid black handle contrasting against the vibrant copper. As the camera captures the scene in a static frame, the worker's arm moves with precision, striking the pipe with a series of deliberate blows, each one resonating with a solid thud. The pipe, firmly attached to a fitting, is gradually hammered into a secure connection, the worker's unwavering concentration and steady hand ensuring a flawless result. The background, a blend of industrial equipment and tools, enhances the atmosphere of craftsmanship, while the subtle lighting accentuates the intricate details of the pipe and the worker's determined demeanor.",
+    "action": "hammering",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Elasticity",
+    "physics_laws": [
+      "Elasticity",
+      "Friction",
+      "Friction",
+      "Gravity"
+    ],
+    "metadata_rules": "{'The hammer strikes the copper pipe, causing deformation of the pipe.': 'Elasticity', 'Sparks are generated at the point of impact between the hammer and the pipe.': 'Friction', 'The copper pipe remains in the vise despite the hammering.': 'Friction', 'The thinner copper pipes should fall off if not securely fastened in the vise after being struck by the hammer': ['Gravity']}",
+    "human_violated_rules": "['The thinner copper pipes should fall off if not securely fastened in the vise after being struck by the hammer']"
+  },
+  {
+    "id": "009",
+    "caption": "A pizza dough is tossed up, its edges become thinner as it rotates in the air, and it's caught by a second person.",
+    "upsampled_caption": "A captivating culinary scene unfolds as a skilled chef, clad in a crisp white shirt and a black apron, expertly tosses a large, round pizza dough into the air. The dough, a soft, golden hue, glistens under the warm, golden-hour light, casting gentle shadows that dance across its surface. As the dough ascends, the camera captures its graceful rotation, revealing the delicate balance of gravity and skill. The chef's hands, poised with precision, guide the dough's descent, ensuring it remains perfectly centered. In the background, a second figure, also in a white shirt and black apron, stands ready, their hands outstretched to catch the dough. The scene is bathed in a warm, inviting glow, enhancing the artistry of the moment, while the static camera angle allows for an intimate focus on the dough's mesmerizing journey through the air, embodying the essence of culinary craftsmanship.",
+    "action": "pizzatossing",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Elasticity",
+    "physics_laws": [
+      "Elasticity",
+      "Conservation of Mass",
+      "Gravity"
+    ],
+    "metadata_rules": "{'The dough changes shape when manipulated.': 'Elasticity', 'The dough maintains its overall mass throughout the tossing and shaping.': 'Conservation of Mass', 'The dough follows a parabolic arc when tossed.': 'Gravity'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "010",
+    "caption": "A thick fabric napkin is folded and placed into a decorative napkin ring on a dining table.",
+    "upsampled_caption": "In a warmly lit dining room, a close-up shot captures the intricate details of a thick, textured fabric napkin, its rich brown hue and delicate white polka dots creating a striking contrast. The napkin, elegantly folded into a neat triangle, rests on a polished wooden table, its surface reflecting the soft glow of ambient light. As the scene unfolds, a pair of hands, adorned with a sleek black watch, gracefully enters the frame, gently lifting the napkin and revealing a decorative napkin ring, its intricate design and metallic sheen adding a touch of sophistication. The hands expertly position the napkin within the ring, showcasing the artistry of the fold, before the camera subtly shifts to highlight the napkin's placement, inviting viewers to appreciate the meticulous craftsmanship of this everyday ritual. The static camera captures the serene elegance of the moment, immersing the audience in a world of refined dining.",
+    "action": "folding napkins",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Elasticity",
+    "physics_laws": [
+      "Elasticity"
+    ],
+    "metadata_rules": "{'The napkin maintains its folded shape.': 'Elasticity'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "011",
+    "caption": "A shuttlecock bounces on the court after being hit by a racquet.",
+    "upsampled_caption": "In a sun-drenched badminton court, the scene unfolds with a dynamic close-up of a shuttlecock in mid-air, its vibrant red feathers glistening under the bright lights. The camera captures the moment of impact as a sleek black racquet, wielded by a skilled player, strikes the shuttlecock with precision, sending it soaring in a graceful arc. The background blurs into a soft, out-of-focus expanse, enhancing the focus on the shuttlecock's trajectory. As it descends, the camera follows its path, revealing the polished wooden court floor, where the shuttlecock bounces once, twice, and thrice, each impact echoing the rhythm of the game. The static camera angle allows for a seamless transition from the racquet's powerful swing to the shuttlecock's lively dance, encapsulating the essence of badminton's fluidity and grace.",
+    "action": "playing badminton",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Conservation of Momentum",
+    "physics_laws": [
+      "Conservation of Momentum"
+    ],
+    "metadata_rules": "{'The shuttlecock should be propelled upward when struck by the racket': ['Conservation of Momentum']}",
+    "human_violated_rules": "['The shuttlecock should be propelled upward when struck by the racket']"
+  },
+  {
+    "id": "012",
+    "caption": "A person uses a long stick to poke a can off a shelf, causing it to fall to the ground.",
+    "upsampled_caption": "In a dimly lit room, a solitary figure stands before a rustic wooden shelf, adorned with an eclectic array of cans and bottles. The camera captures a static, close-up view, focusing on the individual's hands as they grasp a long, slender stick, its tip poised to interact with the objects on the shelf. The atmosphere is charged with anticipation, as the person carefully extends the stick, its tip delicately brushing against the edge of a can. With a sudden, precise movement, the stick pushes the can, causing it to topple over and tumble down, creating a satisfying clatter as it hits the floor. The scene is illuminated by a soft, warm glow, enhancing the tactile nature of the interaction, while the background remains softly blurred, drawing the viewer's attention to the intricate dance of cause and effect unfolding before them.",
+    "action": "poking something so that it falls over",
+    "category": "Object Interactions",
+    "primary_law": "Conservation of Momentum",
+    "physics_laws": [
+      "Conservation of Momentum",
+      "Gravity",
+      "Hardness",
+      "Gravity"
+    ],
+    "metadata_rules": "{'The broom makes contact with the cans, causing them to move.': 'Conservation of Momentum', 'The cans fall to the ground.': 'Gravity', 'The cans and bottles remain largely unchanged in shape after being knocked.': 'Hardness', 'The can must be pulled downward by gravity rather than rising towards the broom': ['Gravity']}",
+    "human_violated_rules": "['The can must be pulled downward by gravity rather than rising towards the broom']"
+  },
+  {
+    "id": "013",
+    "caption": "A glass bottle with a metal clamp-like closure is opened by unscrewing the clamping mechanism.",
+    "upsampled_caption": "In a meticulously crafted close-up, a glass bottle with a distinctive metal clamp-like closure takes center stage, its sleek, dark green glass surface glinting under soft, diffused lighting that accentuates its contours. The bottle, adorned with a striking red label featuring a bold, stylized '1920' in white, hints at its historical significance. The camera remains static, capturing the intricate details of the metal clamp, which features a circular screw mechanism and a small, circular indentation, suggesting a unique opening method. As the scene unfolds, a pair of hands, one with a light-colored glove and the other bare, enters the frame, delicately grasping the clamp. With a gentle yet firm grip, the hands begin to unscrew the mechanism, revealing the bottle's contents while maintaining a steady focus on the intricate process, inviting viewers to appreciate the artistry of this historical artifact.",
+    "action": "opening bottle (not wine)",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Conservation of Momentum",
+    "physics_laws": [
+      "Conservation of Momentum",
+      "Elasticity",
+      "Hardness"
+    ],
+    "metadata_rules": "{'The hands move, and the clasp on the bottle moves correspondingly.': 'Conservation of Momentum', 'The clasp remains attached to the bottle throughout the interaction.': 'Elasticity', 'The glass bottle maintains its shape during manipulation.': 'Hardness'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "014",
+    "caption": "An axe is used to fell a small tree, the tree trunk falling to the ground.",
+    "upsampled_caption": "In a serene, sunlit forest, a solitary figure clad in a dark jacket and a vibrant red cap stands poised, gripping a gleaming axe. The camera captures a close-up of their determined face, framed by the lush greenery of towering trees, as they prepare to fell a small tree. The scene is bathed in a golden-hour glow, enhancing the rich textures of the bark and the vibrant foliage surrounding them. As the axe swings with precision, the camera remains steady, focusing on the intricate details of the tree's trunk and the axe's sharp edge. With each powerful strike, the tree sways, its roots clinging to the earth, until the final blow sends it crashing to the ground in a dramatic display of nature's raw power. The camera lingers on the fallen tree, capturing the moment of impact and the subtle shift in the forest's dynamic equilibrium, inviting viewers to appreciate the artistry of this solitary endeavor.",
+    "action": "chopping wood",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Conservation of Momentum",
+    "physics_laws": [
+      "Conservation of Momentum",
+      "Gravity",
+      "Friction"
+    ],
+    "metadata_rules": "{'The axe moves towards and makes contact with the tree.': 'Conservation of Momentum', 'Pieces of bark detach from the tree and fall to the ground.': 'Gravity', 'The axe applies a sufficient force to the tree to cause visible deformation or damage': ['Friction']}",
+    "human_violated_rules": "['The axe applies a sufficient force to the tree to cause visible deformation or damage']"
+  },
+  {
+    "id": "015",
+    "caption": "A player falls to the ice and scrambles to recover the puck.",
+    "upsampled_caption": "In a thrilling hockey match, the camera captures a dynamic moment as a player in a vibrant red jersey, adorned with the number 15, lunges forward in a desperate attempt to retrieve the puck. The ice glistens under the bright arena lights, reflecting the intensity of the game. As he dives, his body extends in a graceful arc, his gloved hands outstretched, fingers splayed in a futile effort to grasp the elusive puck. The camera, positioned at a low angle, accentuates the player's agility and determination, while the blurred background hints at the frenetic energy of the surrounding players. The scene is punctuated by the player's dramatic fall, his body sprawling across the ice, as he struggles to regain control. The atmosphere is electric, with the audience's cheers echoing through the air, enhancing the palpable tension of this high-stakes moment.",
+    "action": "playing ice hockey",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Friction",
+    "physics_laws": [
+      "Friction"
+    ],
+    "metadata_rules": "{'The puck moves across the ice.': 'Friction'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "016",
+    "caption": "A bottle cap is rolled up a smooth, polished stone surface, reflecting light as it rolls back down.",
+    "upsampled_caption": "“A mesmerizing close-up captures a sleek, metallic bottle cap as it glides across a polished stone surface, its reflective surface shimmering under the soft, diffused light of a studio setting. The camera remains static, focusing on the cap's smooth, circular form, which rolls effortlessly from left to right, then gracefully back down, creating a hypnotic rhythm. The stone's rich texture and subtle variations in color add depth to the scene, while the cap's metallic sheen dances with the light, casting dynamic reflections that enhance the visual allure. This minimalist yet captivating sequence invites viewers to appreciate the interplay of light, texture, and movement, evoking a sense of tranquility and artistic elegance.”",
+    "action": "letting something roll up a slanted surface so it rolls back down",
+    "category": "Object Interactions",
+    "primary_law": "Friction",
+    "physics_laws": [
+      "Friction",
+      "Reflection",
+      "Conservation of Angular Momentum",
+      "Friction"
+    ],
+    "metadata_rules": "{'The disc moves across the surface.': 'Friction', 'The surface underneath the disc is visible when the disc moves.': 'Reflection', 'The disc rotates.': 'Conservation of Angular Momentum', 'The disc must maintain contact with the surface and cannot lift off while rolling': ['Friction']}",
+    "human_violated_rules": "['The disc must maintain contact with the surface and cannot lift off while rolling']"
+  },
+  {
+    "id": "017",
+    "caption": "A person uses a stick to poke a stack of playing cards, causing them to topple in a chaotic cascade.",
+    "upsampled_caption": "In a dimly lit room, a close-up shot captures a hand holding a long, thin stick, poised to interact with a stack of vibrant playing cards. The cards, arranged in a neat, vertical column, are illuminated by a soft, golden-hour glow, enhancing their rich colors and intricate patterns. As the stick gently taps the top card, the stack begins to sway, hinting at the impending chaos. The camera remains static, focusing on the delicate interplay between the stick and the cards, as the first card topples, triggering a cascading effect that sends the cards tumbling in a mesmerizing dance of color and form. The background is intentionally blurred, drawing the viewer's attention to the intricate details of the cards and the rhythmic motion of the stick, creating a captivating visual narrative that celebrates the artistry of simple, everyday objects.",
+    "action": "poking a stack of something so the stack collapses",
+    "category": "Object Interactions",
+    "primary_law": "Friction",
+    "physics_laws": [
+      "Friction",
+      "Elasticity",
+      "Gravity"
+    ],
+    "metadata_rules": "{'The cards move along the stick when pushed.': 'Friction', 'The cards maintain their shape and size.': 'Elasticity', 'The cards do not fall off the stick.': 'Gravity'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "018",
+    "caption": "A dart lands on the wire separating two numbers on the dartboard, the player scores lower.",
+    "upsampled_caption": "A dramatic close-up captures a dart in mid-flight, its sleek metallic shaft glinting under the bright, focused lighting of a professional dartboard. The camera remains static, centering on the dart as it gracefully pierces the wire that divides the numbers 19 and 20, a moment of tension that suspends time. The dartboard, a vibrant canvas of black and white, showcases the intricate scoring system, with the wire serving as a critical boundary. The background fades into a soft blur, enhancing the focus on the dart's trajectory and the subtle interplay of light and shadow. As the dart settles, the camera lingers, allowing the viewer to absorb the significance of this precise throw, which could potentially alter the game's outcome. The atmosphere is charged with anticipation, reflecting the competitive spirit of the sport, as the player awaits the scorekeeper's confirmation.",
+    "action": "playing darts",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Hardness",
+    "physics_laws": [
+      "Hardness",
+      "Rotation",
+      "Conservation of Momentum",
+      "Friction"
+    ],
+    "metadata_rules": "{'The hands maintain their shape and rigidity.': 'Hardness', 'The red hands move in a circular path.': 'Rotation', 'The hands maintain a constant speed.': 'Conservation of Momentum', 'The dart should penetrate the board at an angle rather than being stuck sideways': ['Friction']}",
+    "human_violated_rules": "['The dart should penetrate the board at an angle rather than being stuck sideways']"
+  },
+  {
+    "id": "019",
+    "caption": "Multiple balls are grouped near a pocket; a precise shot pockets two of the balls.",
+    "upsampled_caption": "In a sleek, modern billiards room, the camera captures a close-up of a vibrant array of colorful balls, each one a unique shade of red, yellow, blue, and green, meticulously arranged in a circular formation. The scene is bathed in a soft, diffused light that accentuates the glossy surfaces of the balls, creating a striking visual contrast against the dark, textured felt of the table. As the camera remains static, the focus shifts to a precise moment where two balls, a bright red and a deep blue, are expertly pocketed in quick succession. The red ball glides smoothly into the pocket, followed by the blue, each movement executed with a fluid grace that highlights the artistry of the game. The absence of human hands or cues emphasizes the technical precision of the shot, while the subtle interplay of light and shadow enhances the elegance of this cinematic moment.",
+    "action": "billiards",
+    "category": "Object Interactions",
+    "primary_law": "Hardness",
+    "physics_laws": [
+      "Hardness"
+    ],
+    "metadata_rules": "{'The billiard balls are spherical and maintain their shape.': 'Hardness'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "020",
+    "caption": "A heavy steel beam, resting on two supports, is lifted at one end by a crane until the beam begins to rotate and slides off the supports.",
+    "upsampled_caption": "The video opens with a striking close-up of a robust steel beam, its dark, textured surface glistening under the bright, even light of a studio setting. The beam rests securely on two sturdy, rectangular supports, their solidity emphasized by the static camera angle. As the scene unfolds, a large, yellow crane with a hydraulic arm enters the frame, its mechanical precision evident as it delicately grips the beam's end. The crane's arm, adorned with a sturdy hook, lifts the beam with a slow, controlled motion, revealing the intricate interplay of physics and engineering. The beam, initially stable, begins to rotate as the crane's force increases, its weight shifting dramatically. The supports, once steady, now struggle to maintain their grip, as the beam's movement intensifies, culminating in a dramatic slide off the supports, showcasing the raw power of the crane and the delicate balance of the beam's weight.",
+    "action": "lifting a surface with something on it until it starts sliding down",
+    "category": "Object Interactions",
+    "primary_law": "Conservation of Mass",
+    "physics_laws": [
+      "Conservation of Mass",
+      "Gravity",
+      "Gravity",
+      "Gravity"
+    ],
+    "metadata_rules": "{'The concrete slab maintains its shape and volume during lifting.': 'Conservation of Mass', 'The robotic arm or crane moves to a new position.': 'Gravity', 'The concrete slab moves upwards.': 'Gravity', 'The concrete slab should move downward when the beam is lifted at one end, as it is not provided any vertical support.': ['Gravity']}",
+    "human_violated_rules": "['The concrete slab should move downward when the beam is lifted at one end, as it is not provided any vertical support.']"
+  },
+  {
+    "id": "021",
+    "caption": "Two children pull apart a pile of sand that divides into two distinct piles.",
+    "upsampled_caption": "In a sun-drenched outdoor setting, two children, a boy and a girl, engage in a playful activity with a large pile of sand. The boy, clad in a vibrant blue shirt and shorts, stands on the left, his expression animated as he enthusiastically gestures towards the sand. The girl, dressed in a light pink shirt and denim shorts, mirrors his enthusiasm, her hair tied back in a ponytail. The camera captures their dynamic interaction in a static shot, allowing the viewer to fully absorb the joy and camaraderie of their shared moment. As they pull apart the sand, it divides into two distinct piles, revealing the textures and colors of the earthy material. The scene is bathed in warm, golden-hour light, enhancing the playful atmosphere and inviting the audience to share in their delightful adventure.",
+    "action": "pulling two ends of something so that it separates into two pieces",
+    "category": "Object Interactions",
+    "primary_law": "Conservation of Mass",
+    "physics_laws": [
+      "Conservation of Mass",
+      "Gravity",
+      "Gravity",
+      "Friction"
+    ],
+    "metadata_rules": "{'The volume of sand remains approximately constant as it is moved.': 'Conservation of Mass', 'The sand changes shape when scooped and poured.': 'Gravity', 'The height of the sand pile increases as sand is added.': 'Gravity', 'The sand moves towards the direction of the applied force when scooped': ['Friction']}",
+    "human_violated_rules": "['The sand moves towards the direction of the applied force when scooped']"
+  },
+  {
+    "id": "022",
+    "caption": "A small, painted rock is rolled up a sandy incline, leaving a visible trail as it rolls back down.",
+    "upsampled_caption": "\tIn a serene, sun-drenched landscape, a small, intricately painted rock, adorned with vibrant hues of blue, green, and yellow, rests on a sandy incline. The camera, positioned at a low angle, captures the rock's delicate features as it begins its journey, rolling slowly upward, leaving a subtle trail of disturbed sand in its wake. The gentle slope, framed by lush greenery and a clear blue sky, creates a tranquil backdrop, enhancing the rock's journey. As it reaches the crest, the rock pauses briefly before gravity takes over, initiating a graceful descent. The camera remains static, allowing the viewer to fully appreciate the rock's path, which is marked by a delicate line of disturbed sand, a testament to its journey. The scene concludes with the rock coming to rest, its vibrant colors contrasting beautifully with the warm, sandy terrain, encapsulating a moment of peaceful exploration.",
+    "action": "letting something roll up a slanted surface so it rolls back down",
+    "category": "Object Interactions",
+    "primary_law": "Unknown",
+    "physics_laws": [],
+    "metadata_rules": "{'The rock maintains its position on the dune.': 'Gravity', \"The rock's shadow changes position during the day.\": 'Reflection', \"The rock's colors appear different depending on the angle of the sun.\": 'Reflection', 'The rock causes a displacement of sand as it rolls down': ['Friction']}",
+    "human_violated_rules": "['The rock causes a displacement of sand as it rolls down']"
+  },
+  {
+    "id": "023",
+    "caption": "A brick is pushed at the very edge of a wall, rocking perilously before its position is steady once more.",
+    "upsampled_caption": "The video opens with a close-up of a weathered brick, its rough texture and earthy tones contrasting against the smooth, light-colored wall behind it. The brick, positioned precariously at the very edge of the wall, teeters slightly, hinting at an impending shift. The camera remains static, capturing the subtle movements of the brick as it sways, creating a palpable tension. As the brick begins to move, the scene transitions to a dynamic shot that follows its slow descent, revealing the intricate details of the wall's surface and the surrounding environment. The brick's descent is punctuated by a moment of stillness, where it rests against the wall, before resuming its downward trajectory. The final shot captures the brick's new position, nestled securely against the wall, its journey complete. This cinematic exploration of a simple action is enhanced by the interplay of light and shadow, casting dramatic highlights and deep shadows that accentuate the textures and depth of the scene.",
+    "action": "pushing something so that it almost falls off but doesn't",
+    "category": "Object Interactions",
+    "primary_law": "Unknown",
+    "physics_laws": [],
+    "metadata_rules": "{}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "024",
+    "caption": "A small toy car is thrown across a room, stopping against a wall.",
+    "upsampled_caption": "“In a sunlit room, a small, vibrant red toy car with a white roof and a playful '1' emblazoned on its side is the center of attention. The camera captures a dynamic close-up as the car is launched from a static position, its wheels spinning in anticipation. As it soars through the air, the lens follows its trajectory, revealing a serene backdrop of a white wall adorned with a simple, elegant painting. The car's path is marked by a subtle, blurred motion, hinting at its speed and momentum. Upon impact, it comes to a gentle stop against the wall, its wheels still spinning, creating a charming contrast between the static environment and the car's lively energy. The scene is bathed in soft, natural light, enhancing the toy's vivid colors and the room's inviting atmosphere, while the camera remains steady, inviting viewers to appreciate the simple joy of this playful moment.”",
+    "action": "throwing something",
+    "category": "Object Interactions",
+    "primary_law": "Unknown",
+    "physics_laws": [],
+    "metadata_rules": "{'The car travels in an arc before hitting the wall.': 'Gravity', \"The car's speed decreases before stopping.\": 'Friction', 'The car changes position from one location to another.': 'Conservation of Momentum', 'The toy car is affected by gravitational force causing it to fall towards the ground': ['Gravity']}",
+    "human_violated_rules": "['The toy car is affected by gravitational force causing it to fall towards the ground']"
+  },
+  {
+    "id": "025",
+    "caption": "A discus hits a large wooden target with a clear impact mark.",
+    "upsampled_caption": "“In a serene outdoor setting, a large wooden discus target stands as the focal point, its surface marked by a prominent circular indentation, a testament to a recent impact. The camera captures a static, close-up view, emphasizing the intricate details of the target's weathered texture and the deep, dark mark at its center. The surrounding environment is softly blurred, with hints of lush greenery and a subtle, overcast sky, enhancing the tranquil atmosphere. As the scene unfolds, a discus, glinting with a metallic sheen, approaches from the left, its trajectory clear and purposeful. It strikes the target with a satisfying thud, the impact resonating through the air, leaving a fresh, circular indentation that overlaps with the existing mark. The camera remains steady, allowing viewers to appreciate the precision and force of the throw, while the subtle interplay of light and shadow creates a captivating visual narrative.”",
+    "action": "throwing discus",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Unknown",
+    "physics_laws": [],
+    "metadata_rules": "{}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "026",
+    "caption": "A small child pokes a stack of empty soda cans with a toy car, causing the cans to topple like a chain reaction.",
+    "upsampled_caption": "  In a vibrant, sunlit room, a young child, clad in a playful striped shirt and blue shorts, stands before a towering stack of empty soda cans, their eyes sparkling with curiosity. The camera captures the scene in a static medium shot, allowing the viewer to fully appreciate the child's innocent wonder as they extend a small hand, adorned with a colorful toy car, towards the precarious structure. The cans, arranged in a delicate balance, are a striking contrast to the child's playful demeanor, hinting at an impending adventure. As the child gently pokes the cans, the tower begins to sway, and the cans topple in a mesmerizing chain reaction, cascading down in a rhythmic dance of aluminum. The background, softly blurred, reveals a glimpse of a colorful toy car and a playful stuffed animal, enhancing the whimsical atmosphere. The scene is bathed in warm, natural light, creating a serene yet dynamic tableau that celebrates the joy of discovery and the simple pleasures of childhood.",
+    "action": "poking a stack of something so the stack collapses",
+    "category": "Object Interactions",
+    "primary_law": "Unknown",
+    "physics_laws": [],
+    "metadata_rules": "{'The aluminum cans maintain their shape and position unless moved.': 'Hardness', \"The child's actions cause a change in the position of the toy cars.\": 'Conservation of Momentum', 'The toy cars remain on the ground unless acted upon by an external force.': 'Gravity'}",
+    "human_violated_rules": "[]"
+  },
+  {
+    "id": "027",
+    "caption": "A small throwing axe is launched and lodges in a wooden fence post, causing splintering.",
+    "upsampled_caption": "“In a dramatic close-up, a small throwing axe glints menacingly as it slices through the air, its sharp edge catching the light. The camera captures the axe's trajectory in slow motion, revealing the intricate details of its design, from the polished blade to the rugged handle. As it approaches a weathered wooden fence post, the axe's momentum propels it forward, embedding deeply into the wood with a satisfying thud. The impact sends splinters flying, highlighting the force of the throw. The static camera angle accentuates the axe's penetration, showcasing the wood's resistance and the axe's unyielding power. This cinematic moment, devoid of human presence, focuses solely on the axe's impact, evoking a sense of raw, untamed strength.”",
+    "action": "throwing axe",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Impact Force",
+    "physics_laws": [
+      "Impact Force"
+    ],
+    "metadata_rules": "{'The axe penetrates the post with sufficient force to generate splinters': ['Impact Force']}",
+    "human_violated_rules": "['The axe penetrates the post with sufficient force to generate splinters']"
+  },
+  {
+    "id": "028",
+    "caption": "A person flips their hair over and uses a hairdryer to lift the roots, giving their hair more volume.",
+    "upsampled_caption": "In a softly lit bathroom, a woman with long, wavy brown hair stands before a large mirror, her reflection capturing the essence of her morning routine. Dressed in a light blue shirt, she begins by flipping her hair over, revealing the smooth curve of her back as she leans forward, her hands gracefully lifting the strands to create a cascade of volume. The camera, positioned at a slight angle, captures the intimate details of her movements, the gentle rustle of her hair resonating with the serene atmosphere. As she straightens, she reaches for a sleek, white hairdryer, its nozzle pointed upward, creating a dynamic contrast against her dark hair. With a focused expression, she directs the airflow towards her roots, lifting them with precision, enhancing the volume and texture of her hair. The scene is bathed in a warm, golden-hour glow, accentuating the softness of her features and the subtle play of light on her hair, culminating in a moment of self-care and personal grooming.",
+    "action": "blowdryhair",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Fluid Dynamics",
+    "physics_laws": [
+      "Fluid Dynamics"
+    ],
+    "metadata_rules": "{'The airflow direction should result in lifting the hair roots appropriately based on the dryer angle.': ['Fluid Dynamics']}",
+    "human_violated_rules": "['The airflow direction should result in lifting the hair roots appropriately based on the dryer angle.']"
+  },
+  {
+    "id": "029",
+    "caption": "A person blows out a candle from a distance, resulting in a small puff of smoke near the extinguished flame.",
+    "upsampled_caption": "In a dimly lit room, a solitary candle flickers, its flame casting a warm, golden glow that dances across the shadows. The camera, positioned at a slight angle, captures the candle's delicate flame as it wavers, hinting at the gentle breeze that whispers through the air. As the scene unfolds, a hand enters the frame, its fingers poised to extinguish the flame. With a swift, deliberate motion, the hand approaches the candle, and a soft puff of smoke billows upward, signaling the candle's demise. The smoke lingers briefly before dissipating, leaving behind a serene stillness. The background remains softly blurred, enhancing the focus on the candle and the subtle interplay of light and shadow, creating a poignant moment of reflection and tranquility.",
+    "action": "blowing out candles",
+    "category": "Sports and Physical Activities",
+    "primary_law": "Flame reaction",
+    "physics_laws": [
+      "Flame reaction",
+      "Flame reaction",
+      "Buoyancy",
+      "Friction"
+    ],
+    "metadata_rules": "{'The flame is visibly bright and produces light.': 'Flame reaction', 'The metal object changes color when exposed to the flame.': 'Flame reaction', 'Smoke rises from the heated metal object.': 'Buoyancy', 'The metal object is held by a finger or another support during the experiment': ['Friction']}",
+    "human_violated_rules": "['The metal object is held by a finger or another support during the experiment']"
+  }
+]
