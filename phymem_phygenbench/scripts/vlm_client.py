@@ -87,38 +87,22 @@ class ChatCompletionVLM:
     def _resolve_api_key(self) -> str:
         if self.config.api_key:
             return self.config.api_key
-        if self.config.api_key_env:
-            api_key = os.environ.get(self.config.api_key_env)
-            if api_key:
-                return api_key
-        if self.config.provider == "openrouter":
-            api_key = os.environ.get("OPENROUTER_API_KEY")
-            if api_key:
-                return api_key
-        if self.config.provider == "kimi":
-            api_key = os.environ.get("MOONSHOT_API_KEY")
-            if api_key:
-                return api_key
-        if self.config.provider == "custom":
-            api_key = os.environ.get("VLM_API_KEY")
-            if api_key:
-                return api_key
-        if self.config.provider == "kimi_coding":
-            api_key = os.environ.get("ANTHROPIC_API_KEY")
-            if api_key:
-                return api_key
-        if self.config.provider == "anthropic":
-            api_key = os.environ.get("ANTHROPIC_API_KEY")
-            if api_key:
-                return api_key
-        api_key = os.environ.get("OPENAI_API_KEY")
-        if api_key:
-            return api_key
-        raise RuntimeError(
-            "No API key found. Set one of: "
-            f"{self.config.api_key_env or '<custom env>'}, OPENROUTER_API_KEY, "
-            "MOONSHOT_API_KEY, VLM_API_KEY, OPENAI_API_KEY."
-        )
+        # Never fall back to a key belonging to a different service.
+        names = {
+            "openai": "OPENAI_API_KEY",
+            "openrouter": "OPENROUTER_API_KEY",
+            "kimi": "MOONSHOT_API_KEY",
+            "kimi_coding": "KIMI_CODING_API_KEY",
+            "anthropic": "ANTHROPIC_API_KEY",
+            "custom": "VLM_API_KEY",
+        }
+        name = self.config.api_key_env or names.get(self.config.provider)
+        if not name:
+            raise ValueError(f"Unknown evaluation provider: {self.config.provider}")
+        key = os.environ.get(name)
+        if not key:
+            raise RuntimeError(f"Set {name} to use {self.config.provider}.")
+        return key
 
     def _resolve_model(self) -> str:
         if self.config.model:
@@ -139,7 +123,10 @@ class ChatCompletionVLM:
         if self.config.provider == "kimi":
             return DEFAULT_KIMI_BASE_URL
         if self.config.provider == "custom":
-            return os.environ.get("VLM_BASE_URL")
+            url = os.environ.get("VLM_BASE_URL")
+            if not url:
+                raise RuntimeError("Set VLM_BASE_URL or --base-url for the custom provider.")
+            return url
         if self.config.provider == "kimi_coding":
             return DEFAULT_KIMI_CODING_BASE_URL
         return None

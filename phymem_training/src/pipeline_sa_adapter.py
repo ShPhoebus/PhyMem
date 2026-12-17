@@ -16,13 +16,13 @@ from .sa_adapter import (
     generate_soft_gates,
     generate_wan_attention_mask,
 )
-from .wan_model_sa import WanForwardInputs, WanModelWithSAAdapter
 
 TRAINING_ROOT = Path(__file__).resolve().parents[1]
 WAN_CODE_DIR = Path(os.environ.get('WAN_CODE_DIR', TRAINING_ROOT / 'third_party' / 'Wan2.1'))
 if str(WAN_CODE_DIR) not in sys.path:
     sys.path.insert(0, str(WAN_CODE_DIR))
 
+from .wan_model_sa import WanForwardInputs, WanModelWithSAAdapter  # noqa: E402
 from wan.configs import WAN_CONFIGS  # noqa: E402
 from wan.text2video import WanT2V  # noqa: E402
 

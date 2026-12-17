@@ -1,6 +1,6 @@
-## PhyMem Main Training Code
+# Training the PhyMem adapter
 
-This directory contains the cleaned training code for the main `PhyMem` V-JEPA-memory model used in the paper. It corresponds to the training line that produced the main 400-step checkpoint used for the controlled evaluation setting.
+The main Wan2.1 experiments use the adapter checkpoint at step 400. Run the commands below from `phymem_training/`.
 
 ### Included files
 
@@ -19,7 +19,7 @@ This directory contains the cleaned training code for the main `PhyMem` V-JEPA-m
 - training split JSON files
 - checkpoints, logs, and generated outputs
 
-These large external assets are omitted from the supplementary package. The code expects them to be mounted locally by the user.
+Provide these assets locally before launching training.
 
 ### Expected directory layout
 
@@ -55,17 +55,16 @@ data/
   vjepa_tokens/
 ```
 
-### Example usage
+### Check the training setup
+
+Both launchers use sequence parallelism and require the Wan distributed training dependencies, including xFuser and Yunchang. The following command runs at most ten steps on three GPUs.
 
 ```bash
 export WAN_CODE_DIR=/path/to/Wan2.1
 export WAN_CHECKPOINT_DIR=/path/to/Wan2.1-T2V-1.3B
 export PHYMEM_DATA_ROOT=/path/to/training_data
 
-bash run_train_3gpu_usp_formal.sh --max_train_steps 10
+SAVE_EVERY=10 bash run_train_3gpu_usp_formal.sh --max_train_steps 10
 ```
 
-### Notes
-
-- The launcher scripts are included as examples and were cleaned to remove machine-specific absolute paths.
-- This package only contains the code for the main V-JEPA-memory training line. Evaluation scripts, benchmark-specific wrappers, and ablation branches should be organized separately.
+With the default output directory, point `ADAPTER_CHECKPOINT` at `$PWD/outputs/3gpu/checkpoints/latest.pt` after the first save. This short run checks the setup only.

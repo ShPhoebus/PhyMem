@@ -1,15 +1,15 @@
-## PhyGenBench Evaluation Package
+# PhyGenBench evaluation
 
-This directory contains the cleaned `PhyGenBench` evaluation code used for the paper. The default configuration targets the official 160-prompt benchmark.
+Run these commands from `phymem_phygenbench/`. The default input contains 160 prompts.
 
 ### Included components
 
 - `scripts/`: generation, stage-wise evaluation, and aggregation scripts
 - `data/`: benchmark prompt and question JSON files
 
-### Relationship to supplementary packages
+### Repository layout
 
-This package expects the cleaned inference code to be present alongside it:
+Keep the inference code in its sibling directory.
 
 ```text
 PhyMem/
@@ -40,7 +40,15 @@ phymem_phygenbench/
 
 ### Running the evaluation
 
-Set VLM_PROVIDER and VLM_MODEL to your provider and model, then configure the corresponding API key in your environment.
+Preview the 320 generation tasks without loading models or contacting an API.
+
+```bash
+python scripts/run_phygenbench.py --top_k 3 --dry_run
+```
+
+For a full run, first configure [PhyMem inference](../phymem_inference/README.md). Frame selection uses CLIP. The evaluator sends selected frames and prompts to the configured provider and may incur charges. Use a fresh output directory for each run.
+
+For OpenAI-compatible evaluation, install the Python client with `python -m pip install "openai>=1"`. The example below uses Kimi and reads `MOONSHOT_API_KEY` from the environment. Set the key outside the repository. Set `--api-key-env` to the **name** of a different variable if needed. Other providers use `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `KIMI_CODING_API_KEY`, `ANTHROPIC_API_KEY`, or `VLM_API_KEY` for a custom endpoint. For a custom endpoint, set `VLM_BASE_URL` as well.
 
 ```bash
 python scripts/run_all.py \
@@ -51,11 +59,13 @@ python scripts/run_all.py \
   --width 832 \
   --height 480 \
   --top_k 3 \
-  --provider "$VLM_PROVIDER" \
-  --model "$VLM_MODEL"
+  --provider kimi \
+  --model kimi-k2.6
 ```
 
-Example aggregation from existing stage files:
+For a single prompt, add `--start_idx 1 --end_idx 1`. For generation only, add `--skip-eval --skip-aggregate`.
+
+To aggregate existing stage files locally, run
 
 ```bash
 python scripts/aggregate_scores.py \

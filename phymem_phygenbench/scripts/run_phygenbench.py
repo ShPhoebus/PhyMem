@@ -195,6 +195,8 @@ def main() -> None:
     manifest_path = manifest_dir / f"generation_manifest_{slugify('_'.join(versions))}.json"
     save_json(manifest_path, all_tasks)
     print(f"manifest={manifest_path}")
+    if any(task["exit_code"] != 0 for task in all_tasks):
+        raise SystemExit("Generation failed. Check the exit codes in the manifest.")
 
 
 def _make_env(gpu_id: str | None) -> dict[str, str] | None:

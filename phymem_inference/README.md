@@ -1,6 +1,6 @@
-## PhyMem Main Inference Code
+# Inference with Wan2.1
 
-This directory contains the cleaned inference pipeline for `Wan2.1 + PhyMem`, corresponding to the main V-JEPA-memory generation path used in the paper.
+Run these commands from `phymem_inference/` after following the [installation instructions](../README.md#quick-start).
 
 ### Included files
 
@@ -10,7 +10,7 @@ This directory contains the cleaned inference pipeline for `Wan2.1 + PhyMem`, co
 
 ### Relationship to training code
 
-This inference package expects the cleaned training package to be present alongside it:
+Keep the training and inference directories together.
 
 ```text
 PhyMem/
@@ -46,7 +46,7 @@ phymem_inference/
 
 ### External dependencies
 
-Set these environment variables before running:
+Use absolute paths. Native Wan2.1 needs only the two Wan paths. For PhyMem, also configure the adapter, V-JEPA2 and reference data.
 
 ```bash
 export WAN_CODE_DIR=/path/to/Wan2.1
@@ -68,34 +68,35 @@ export PHYMEM_OUTPUT_DIR=/path/to/output_dir
 
 ### Example usage
 
-Native no-reference baseline:
+Native Wan2.1 baseline
 
 ```bash
 python generate.py \
   --prompt "A ray of light passes through a dusty room." \
   --native-no-ref --no_ref \
-  --steps 20 \
+  --steps 40 \
   --frames 33 \
   --width 832 \
   --height 480 \
   --output outputs/native_noref.mp4
 ```
 
-PhyMem generation with retrieval:
+PhyMem with retrieval
 
 ```bash
 python generate.py \
   --prompt "A ray of light passes through a dusty room." \
   --top_k 3 \
   --retrieval-method faiss \
-  --steps 20 \
+  --steps 40 \
   --frames 33 \
   --width 832 \
   --height 480 \
   --output outputs/phymem.mp4
 ```
 
-### Notes
+### Reference library
 
-- This package is intentionally limited to the main inference path used for the paper.
-- Benchmark wrappers and large cached artifacts should be organized separately.
+- **FAISS** uses `labels.index` and `id_map.json` in `FAISS_INDEX_DIR`. The JSON object maps row numbers (as strings) to video filenames or stems under `VIDEO_DIR`. Optional `metadata.json` provides captions by `video_id`. Use an index built with the same caption encoder as the retriever.
+- **Caption matching** runs when you specify `--retrieval-method tfidf` or when `labels.index` is absent. Provide a UTF-8 CSV with columns `video` (a relative filename including its extension) and `caption`. Check that the retrieved videos exist before comparing results.
+- **Token cache** is optional. A file named `<video_stem>.pt` can hold a pooled token tensor shaped `[200, 1408]` or `[1, 200, 1408]`, or a dictionary with that tensor under `memory_tokens`. Use unique video stems. Cache misses are encoded from the original clips.

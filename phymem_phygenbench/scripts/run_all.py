@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -52,7 +53,7 @@ def run_generation(args: argparse.Namespace) -> None:
     print(f"[generate] {' '.join(cmd)}")
     result = subprocess.run(cmd)
     if result.returncode != 0:
-        print(f"[generate] exited with code {result.returncode}")
+        raise SystemExit(f"Generation failed (exit {result.returncode}). Evaluation stopped.")
 
 
 def run_evaluation(args: argparse.Namespace, results_dir: Path) -> None:
@@ -67,6 +68,11 @@ def run_evaluation(args: argparse.Namespace, results_dir: Path) -> None:
     ]
 
     processes = []
+    env = None
+    key_name = args.api_key_env
+    if args.api_key:
+        key_name = "PHYMEM_EVAL_KEY"
+        env = {**os.environ, key_name: args.api_key}
     for label, script, version in eval_scripts:
         cmd = [
             sys.executable, str(SCRIPTS_DIR / script),
@@ -80,25 +86,33 @@ def run_evaluation(args: argparse.Namespace, results_dir: Path) -> None:
             cmd.extend(["--model", args.model])
         if args.base_url:
             cmd.extend(["--base-url", args.base_url])
-        if args.api_key:
-            cmd.extend(["--api-key", args.api_key])
-        if args.api_key_env:
-            cmd.extend(["--api-key-env", args.api_key_env])
+        if key_name:
+            cmd.extend(["--api-key-env", key_name])
+        cmd.extend(["--start_idx", str(args.start_idx)])
+        if args.end_idx is not None:
+            cmd.extend(["--end_idx", str(args.end_idx)])
 
         print(f"[eval {label}] starting")
         proc = subprocess.Popen(
             cmd,
+            env=env,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
         )
         processes.append((label, proc))
 
+    failures = []
     for label, proc in processes:
         stdout, _ = proc.communicate()
+        if proc.returncode:
+            failures.append(label)
         print(f"[eval {label}] exit code {proc.returncode}")
         if stdout:
             for line in stdout.decode(errors="replace").strip().split("\n")[-5:]:
                 print(f"  {line}")
+
+    if failures:
+        raise SystemExit("Evaluation failed for " + ", ".join(failures))
 
 
 def run_aggregate(args: argparse.Namespace, results_dir: Path) -> None:
@@ -109,7 +123,7 @@ def run_aggregate(args: argparse.Namespace, results_dir: Path) -> None:
     print(f"[aggregate] {' '.join(cmd)}")
     result = subprocess.run(cmd)
     if result.returncode != 0:
-        print(f"[aggregate] exited with code {result.returncode}")
+        raise SystemExit(f"Aggregation failed (exit {result.returncode}).")
 
 
 def main() -> None:
@@ -174,6 +188,8 @@ Examples:
     parser.add_argument("--dry_run", action="store_true")
 
     args = parser.parse_args()
+    if args.start_idx < 1 or (args.end_idx is not None and args.end_idx < args.start_idx):
+        parser.error("Expected 1 <= start_idx <= end_idx")
 
     output_dir = Path(args.output_dir).resolve()
     results_dir = derive_results_dir(output_dir)

@@ -43,8 +43,6 @@ from modules import (  # noqa: E402
     patch_wan_model_for_sa_reference,
     patch_want2v_for_sa_reference,
 )
-from wan.configs import WAN_CONFIGS  # noqa: E402
-from wan.text2video import WanT2V  # noqa: E402
 
 
 def save_video(video_tensor, output_path, fps=15):
@@ -57,9 +55,13 @@ def save_video(video_tensor, output_path, fps=15):
 
     t, h, w, _ = video_np.shape
     out = cv2.VideoWriter(output_path, cv2.VideoWriter_fourcc(*"mp4v"), fps, (w, h))
-    for i in range(t):
-        out.write(cv2.cvtColor(video_np[i], cv2.COLOR_RGB2BGR))
-    out.release()
+    if not out.isOpened():
+        raise OSError(f"Could not open video writer for {output_path}")
+    try:
+        for i in range(t):
+            out.write(cv2.cvtColor(video_np[i], cv2.COLOR_RGB2BGR))
+    finally:
+        out.release()
     print(f"  video_saved={output_path} frames={t} size={w}x{h}")
 
 
@@ -301,6 +303,9 @@ def encode_prefetched_and_adapt(
 
 
 def load_wan_model(checkpoint_dir, device_id=0):
+    from wan.configs import WAN_CONFIGS
+    from wan.text2video import WanT2V
+
     cfg = WAN_CONFIGS["t2v-1.3B"]
     t5_cpu = os.environ.get("PHYGEN_T5_CPU", "0") == "1"
     return WanT2V(
@@ -458,7 +463,7 @@ def main():
                              "'prefetched_ref_dir', and 'precomputed_ref_dir'.")
     parser.add_argument("--cache-dir", type=str, default=str(VJEPA_TOKEN_CACHE),
                         help="V-JEPA2 token cache directory. If provided, cached tokens are loaded "
-                             "instead of re-encoding. Default: 49K pre-computed tokens.")
+                             "instead of re-encoding. Cache misses are encoded from video.")
     args = parser.parse_args()
 
     if not args.tasks_json and not args.prompt:
