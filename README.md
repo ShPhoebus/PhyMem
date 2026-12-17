@@ -5,12 +5,14 @@
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 <p align="center">
-  Tianyi Li<sup>1</sup> · Zhengyu Fang<sup>1</sup> · Xiaoge Zhang<sup>1</sup> · Kaiyu Tang<sup>1</sup> · Huiyuan Chen<sup>2</sup><br>
-  Yuzhong Chen<sup>3</sup> · Zhimeng Jiang<sup>4</sup> · Yuanxi Li<sup>1</sup> · Jing Li<sup>1</sup>
+  Tianyi Li<sup>1</sup> · Zhengyu Fang<sup>1</sup> · Xiaoge Zhang<sup>1</sup> · Kaiyu Tang<sup>1</sup> · Huiyuan Chen<sup>1</sup><br>
+  Yuzhong Chen<sup>2</sup> · Zhimeng Jiang<sup>3</sup> · Yuanxi Li<sup>1</sup> · Jing Li<sup>1</sup>
 </p>
 
 <p align="center">
-  <sup>1</sup> Case Western Reserve University &nbsp; <sup>2</sup> Amazon &nbsp; <sup>3</sup> VISA &nbsp; <sup>4</sup> Google
+  <sup>1</sup> Department of Computer and Data Sciences, Case Western Reserve University<br>
+  <sup>2</sup> Independent Researcher<br>
+  <sup>3</sup> Department of Computer Science and Engineering, Texas A&amp;M University
 </p>
 
 <p align="center">
