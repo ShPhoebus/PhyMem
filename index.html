@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="PhyMem uses retrieved videos to guide motion in text-to-video generation. Accepted at ICLR 2027. Watch the film, compare generations and explore the code.">
+<title>PhyMem: Retrieved Predictive Memories for Physically Plausible Video Generation</title>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="type.css?v=11">
+<link rel="stylesheet" href="comparison.css?v=12">
+<main id="top">
+<header><div class="logo"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><g fill="#184cfa"><circle cx="4" cy="5" r="3.3" opacity=".2"/><circle cx="10" cy="12" r="3.6" opacity=".35"/><circle cx="15" cy="24" r="4" opacity=".5"/><circle cx="21" cy="14" r="4.4" opacity=".68"/><circle cx="29" cy="8" r="4.8" opacity=".83"/><circle cx="38" cy="7" r="5.5"/></g></svg>PhyMem</div><div class="links"><a class="wideLink" href="#examples">Examples</a><a href="#method">Method</a><a class="wideLink" href="#architecture">Architecture</a><a href="#results">Results</a><a href="#film">Watch film</a></div></header>
+<section class="front">
+<h1>PhyMem: Retrieved Predictive Memories<br> for Physically Plausible Video Generation</h1>
+<div class="publication"><strong>Accepted at ICLR 2027</strong><div class="refs"><a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a>
+<a href="https://github.com/ShPhoebus/PhyMem">GitHub</a><button class="cite" aria-haspopup="dialog" title="Copy BibTeX">Cite</button></div></div>
+
+<div class="credits"><div class="byline"><div class="names" aria-label="Authors"><span>Tianyi Li<sup>1</sup></span><span>Zhengyu Fang<sup>1</sup></span><span>Xiaoge Zhang<sup>1</sup></span><span>Kaiyu Tang<sup>1</sup></span><span>Huiyuan Chen<sup>1</sup></span><span>Yuzhong Chen<sup>2</sup></span><span>Zhimeng Jiang<sup>3</sup></span><span>Yuanxi Li<sup>1</sup></span><span>Jing Li<sup>1</sup></span></div>
+<div class="aff" aria-label="Affiliations"><span><sup>1</sup>Case Western Reserve University</span><span><sup>2</sup>Independent Researcher</span><span><sup>3</sup>Texas A&amp;M University</span></div></div>
+
+</div>
+
+</section>
+<section id="film" aria-label="PhyMem in a minute">
+<video controls playsinline preload="metadata" aria-label="PhyMem overview" src="assets/phymem-v12.mp4" poster="assets/cover-v11.jpg"></video>
+<button type="button" class="startFilm" aria-label="Play PhyMem in a minute" hidden><span><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path fill="white" d="M16 11.5 29 20 16 28.5Z"/></svg>PhyMem in a minute</span></button>
+</section>
+<section class="showcase" id="examples">
+<h2>With and without PhyMem</h2>
+<p>PhyMem uses features from real videos to guide motion in generated scenes. <span id="sceneCue">Watch the tip of the chalk and the line it leaves behind.</span></p>
+<div class="viewer" role="group" aria-label="Compare generated videos">
+<div class="bar"><nav aria-label="Choose a scene"></nav><small>Same prompt &amp; seed &nbsp; / &nbsp; <span id="model"></span></small></div>
+<div class="row"><figure><video muted loop playsinline preload="auto"></video><figcaption>Wan2.2</figcaption><div id="focusMark" hidden></div></figure><figure><video muted loop playsinline preload="auto"></video><figcaption>Wan2.2 + PhyMem</figcaption></figure></div>
+<div class="tools">
+<button id="play" aria-label="Pause"></button>
+<button id="prev" aria-label="Previous frame" title="Previous frame"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M2 3h2v12H2zM15 3L6 9l9 6z"/></svg></button>
+<input aria-label="Frame" type="range" min="0" max="32" value="0" step="1">
+<button id="next" aria-label="Next frame" title="Next frame"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M14 3h2v12h-2zM3 3l9 6-9 6z"/></svg></button>
+<output>01 / 33</output><button class="speed" title="Change playback speed">1×</button></div>
+<div id="error" role="status"></div>
+</div>
+</section>
+<section class="observation">
+<div class="note" aria-live="polite"><strong></strong><p></p></div>
+<div id="inspect" aria-label="Inspect the chalk mark">
+ <div class="inspectText"><span>Wan2.2</span> &nbsp; Look below the tip.</div>
+ <button data-frame="12">Frame 13</button><button data-frame="13">Frame 14</button>
+</div>
+</section>
+<footer><span><b>Selected generations</b> · <span id="benchmark"></span> · 33 frames at 15 fps</span><span><span id="metric"></span> &nbsp; <b id="score"></b></span></footer>
+<section id="method" aria-label="How PhyMem works">
+ <div id="basketball" aria-hidden="true"></div>
+ <div class="methodView">
+  <div class="journey">
+   <div class="mtop">
+    <div class="word"><span></span>How it works</div>
+   </div>
+   <div class="pathbar" role="group" aria-label="Choose a stage">
+    <button><b>01</b>Retrieve</button><button><b>02</b>Encode</button><button><b>03</b>Adapt</button><button><b>04</b>Inject</button><button><b>05</b>Compare</button>
+   </div>
+   <div class="stepPanel">
+    <button class="stepArrow" id="back" type="button" aria-label="Previous stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button class="stepArrow" id="forward" type="button" aria-label="Next stage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <div class="content3d">
+    <div class="story" aria-live="polite" aria-atomic="true">
+     <article class="current"><h2>Finding references</h2><p>PhyMem ranks real videos by the similarity between their captions and the prompt. It keeps the top <i>K</i> clips.</p>
+      <blockquote><small>Example prompt</small>“A basketball travels through the air and drops through a basketball hoop, pulling the net downward.”</blockquote></article>
+     <article><h2>Encoding a clip</h2><p>A frozen V-JEPA2 encoder maps uniformly sampled frames to a feature grid. We compress it with 3D adaptive average pooling.</p>
+      <blockquote><small>Where prediction comes in</small>V-JEPA2 learned these features through predictive training. PhyMem uses only the encoder.</blockquote></article>
+     <article><h2>200 tokens per clip</h2><p>Pooling leaves 8 × 5 × 5 tokens per clip. A trainable module adds position and retrieval rank, then refines each clip separately with self-attention.</p>
+      <blockquote><small>Adapting the features</small>We project the tokens to Wan’s hidden dimension, then concatenate the token sequences.</blockquote></article>
+     <article><h2>Inside Wan</h2><p>During denoising, Wan uses the combined memory to form extra keys and values in self-attention. Only Wan’s own video tokens supply queries.</p>
+      <blockquote><small>In this example</small>Three clips supply 600 memory tokens. Wan updates only its own video tokens.</blockquote></article>
+    </div>
+    <div class="stage"><canvas id="scene" width="1080" height="720" role="img" aria-label="Motion memories for video generation"></canvas>
+     <div id="legend"></div>
+    </div>
+   </div>
+   <section class="netStudy" hidden aria-labelledby="netTitle">
+    <div class="netIntro"><h2 id="netTitle">Same object, different dynamics</h2>
+     <p>Wan2.1 + PhyMem · Same prompt and seed · Three references per condition</p></div>
+    <div class="shots">
+     <span class="axis inAxis">Example</span><span class="axis outAxis">Generated</span>
+     <div class="condition" style="--col:2;--group:2">
+      <h3><b>A</b> Matched dynamics</h3>
+      <video class="source" src="assets/source-a01.mp4" poster="assets/source-a01.jpg" muted loop playsinline preload="metadata" aria-label="Reference A. A ball falls through the hoop in a low-angle shot."></video>
+      <video class="out" src="assets/net-a.mp4" poster="assets/net-a.jpg" muted playsinline preload="metadata" aria-label="Output A. The ball drops through the hoop and pulls the net down."></video>
+      <p>The ball drops through the hoop and pulls the net down.</p>
+     </div>
+     <div class="condition" style="--col:3;--group:5">
+      <h3><b>B</b> Mismatched dynamics</h3>
+      <video class="source" src="assets/dribble-example.mp4" poster="assets/dribble-example.jpg" muted loop playsinline preload="metadata" aria-label="Example B. A player dribbles near the hoop."></video>
+      <video class="out" src="assets/net-b.mp4" poster="assets/net-b.jpg" muted playsinline preload="metadata" aria-label="Output B. The ball drops through the net, then springs back above the rim."></video>
+      <p>The ball drops through the net, then springs back above the rim.</p>
+     </div>
+     <div class="condition" style="--col:4;--group:8">
+      <h3><b>C</b> Repeated frame</h3>
+      <video class="source" src="assets/source-c01.mp4" poster="assets/source-c01.jpg" muted loop playsinline preload="metadata" aria-label="Reference C. One frame from reference A, held still."></video>
+      <video class="out" src="assets/net-c.mp4" poster="assets/net-c.jpg" muted playsinline preload="metadata" aria-label="Output C. The ball floats past the rim without entering the net."></video>
+      <p>The ball floats past the rim without entering the net.</p>
+     </div>
+    </div>
+    <div class="netControls" role="group" aria-label="Playback and generated frame selection">
+      <button id="netPlay" aria-label="Play comparison">▶</button>
+      <input type="range" id="netTime" min="0" max="32" value="15" step="1" aria-label="Generated frame">
+      <span id="netFrame">16 / 33</span>
+      <button id="netRate" aria-label="Change generated video speed">0.5×</button>
+      <button id="netRange" aria-pressed="false">Full clips</button>
+    </div>
+    <div class="netActions"><span id="netRangeNote">Generated frames 16–33</span><a href="#study">See the 40-prompt study ↓</a></div>
+   </section>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<section class="part study" id="study">
+<div><div class="eyebrow">Reference study · Appendix E</div>
+<h2>Do reference dynamics matter?</h2>
+<p>For each of 40 prompts, we selected three clips showing the target interaction (A). We then chose three clips with similar objects or settings but different dynamics (B). For C, we repeated a single frame from each clip in A.</p>
+<p>Five raters scored all 120 generated videos without seeing the references or labels. Across the 40 prompts, outputs generated with matched dynamics received the highest mean plausibility rating.</p><a class="openfig" href="#basketball">Revisit the basketball example ↑</a></div>
+<div class="plot"><h3>Mean physical plausibility · 40 prompts</h3>
+<div class="scale"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+<div class="tracks">
+<div style="--x:62.5%"><span>A &nbsp; Matched dynamics</span><i></i><b>2.875</b></div>
+<div style="--x:52%"><span>B &nbsp; Mismatched dynamics</span><i></i><b>2.560</b></div>
+<div style="--x:46.66667%"><span>C &nbsp; Repeated frame</span><i></i><b>2.400</b></div>
+</div><small>1–4 rating scale · Higher is better</small></div></section>
+<p class="scope">The basketball demo pairs the original study outputs with examples of each motion. The dribbling clip and the third shot in the retrieval animation differ from the study inputs.</p>
+<p class="scope">These ratings measure how plausible the videos look. The study leaves open how much of the gain comes from reference dynamics, scene content or familiar event patterns.</p>
+<section class="part" id="architecture">
+<div class="eyebrow">Architecture · Figure 2</div>
+<div class="spread"><h2>The memory path through Wan</h2><a class="openfig" href="assets/architecture.png" target="_blank" rel="noopener">Open full size ↗</a></div>
+<a href="assets/architecture.png" class="diagram" target="_blank" rel="noopener" aria-label="Open the original PhyMem diagram at full resolution">
+<img src="assets/architecture.png" width="3350" height="1746" loading="lazy" alt="A prompt retrieves reference videos. Frozen V-JEPA2 encodes them and a trainable memory module adapts their pooled tokens. The frozen generator receives these as extra keys and values. The dashed path shows generation without memory."></a>
+<p>The orange arrows show how memory enters Wan’s self-attention. Wan’s frozen VAE decoder turns the denoised latents into video frames. The dashed path shows Wan generating from text alone, with no reference memory.</p>
+</section>
+
+<section class="part" id="results"><div class="eyebrow">Relative gains · 1.3B</div><h2>Results on Wan2.1</h2>
+<div class="results"><div><b>PhyGenBench</b><strong>+12.9%</strong><p>Final score &nbsp; 0.4833 → 0.5458</p></div><div><b>VideoPhy2</b><strong>+19.4%</strong><p>Physical commonsense pass rate &nbsp; 51.7% → 61.7%</p></div></div>
+<p>We matched prompts, seeds, video length and sampling settings. Training updated only the memory interface, about 33.9M parameters, using roughly 800 target videos.</p><div class="tabset"><details><summary><span>Wan2.1 on both benchmarks</span><small>Table 2</small></summary><div class="sub"><div class="scrolltable" tabindex="0" role="region" aria-label="PhyGenBench · 160 prompts"><table><caption>PhyGenBench · 160 prompts</caption><thead><tr><th scope="col">Method</th><th scope="col">Stage 1</th><th scope="col">Stage 2</th><th scope="col">Stage 3</th><th scope="col">Final</th><th scope="col">NT Win</th></tr></thead><tbody><tr><th scope="row">Wan2.1</th><td>0.45</td><td>0.39</td><td>0.61</td><td>0.48</td><td>35.2%</td></tr><tr><th scope="row">Wan2.1 + PhyMem</th><td><b>0.51</b></td><td><b>0.45</b></td><td><b>0.69</b></td><td><b>0.55</b></td><td><b>64.8%</b></td></tr></tbody></table></div><p>Stages 1–3 assess individual frames, temporal consistency and the full video. Final is the benchmark aggregate. NT Win is the percentage of non-tied comparisons won by each method. We used Kimi K2.6 as the evaluator.</p><div class="scrolltable" tabindex="0" role="region" aria-label="VideoPhy2 · 120-prompt test subset"><table><caption>VideoPhy2 · 120-prompt test subset</caption><thead><tr><th scope="col">Method</th><th scope="col">SA</th><th scope="col">PC</th><th scope="col">SA ≥ 4</th><th scope="col">PC ≥ 4</th><th scope="col">Joint</th></tr></thead><tbody><tr><th scope="row">Wan2.1</th><td><b>3.04</b></td><td>3.58</td><td><b>24.2%</b></td><td>51.7%</td><td>15.8%</td></tr><tr><th scope="row">Wan2.1 + PhyMem</th><td>3.02</td><td><b>3.73</b></td><td><b>24.2%</b></td><td><b>61.7%</b></td><td><b>20.8%</b></td></tr></tbody></table></div><p>VideoPhy2-AutoEval scores semantic adherence (SA) and physical commonsense (PC) from 1 to 5. Joint is the share of videos scoring at least 4 on both. Scores here follow the paper’s rounding.</p></div></details>
+<details><summary><span>Wan2.1 by physical domain</span><small>Table 1 · excerpt</small></summary><div class="sub"><div class="scrolltable" tabindex="0" role="region" aria-label="PhyGenBench · Wan2.1 pair only"><table><caption>PhyGenBench · Wan2.1 pair only</caption><thead><tr><th scope="col">Method</th><th scope="col">Mechanics</th><th scope="col">Optics</th><th scope="col">Thermal</th><th scope="col">Material</th><th scope="col">Cat. Macro</th></tr></thead><tbody><tr><th scope="row">Wan2.1</th><td>0.50</td><td>0.69</td><td>0.32</td><td>0.33</td><td>0.46</td></tr><tr><th scope="row">Wan2.1 + PhyMem</th><td><b>0.63</b></td><td><b>0.71</b></td><td><b>0.34</b></td><td><b>0.42</b></td><td><b>0.52</b></td></tr></tbody></table></div><p>Cat. Macro gives equal weight to each of the four domains. The largest gain is in mechanics.</p></div></details>
+<details id="ablation"><summary><span>Memory source and reference relevance</span><small>Table 3</small></summary><div class="sub">
+<p>We tested all variants on a fixed subset of 80 PhyGenBench prompts with the same settings and evaluator. We report these scores separately from the main results in Table 2. <i>K</i> is the number of reference clips.</p>
+<div class="scrolltable" tabindex="0" role="region" aria-label="PhyGenBench ablations on 80 prompts"><table><caption>PhyGenBench · 80-prompt diagnostic subset</caption><thead><tr><th scope="col">Variant</th><th scope="col"><i>K</i></th><th scope="col">Mechanics</th><th scope="col">Optics</th><th scope="col">Thermal</th><th scope="col">Material</th><th scope="col">Cat. Macro</th></tr></thead><tbody><tr><th scope="rowgroup" colspan="7">Memory source</th></tr><tr><th scope="row">Wan VAE memory</th><td>3</td><td>0.58</td><td>0.67</td><td>0.42</td><td><b>0.38</b></td><td>0.51</td></tr><tr><th scope="row">V-JEPA2 memory</th><td>3</td><td><b>0.63</b></td><td><b>0.77</b></td><td><b>0.51</b></td><td>0.30</td><td><b>0.55</b></td></tr></tbody><tbody><tr><th scope="rowgroup" colspan="7">Reference relevance</th></tr><tr><th scope="row">No references</th><td>0</td><td>0.49</td><td>0.65</td><td>0.31</td><td><b>0.35</b></td><td>0.45</td></tr><tr><th scope="row">Shuffled references</th><td>3</td><td>0.53</td><td>0.65</td><td>0.38</td><td>0.32</td><td>0.47</td></tr><tr><th scope="row">Top-<i>K</i> references</th><td>3</td><td><b>0.63</b></td><td><b>0.77</b></td><td><b>0.51</b></td><td>0.30</td><td><b>0.55</b></td></tr></tbody></table></div>
+<p>Cat. Macro is the mean of the four domain scores. All scores range from 0 to 1. Bold marks the highest score in each column within each block.</p></div></details>
+<details><summary><span>Wan2.2, VideoREPA and PhyGDPO</span><small>Tables A10 &amp; A11</small></summary><div class="sub"><div class="scrolltable" tabindex="0" role="region" aria-label="A10 · PhyGenBench by domain"><table><caption>A10 · PhyGenBench by domain</caption><thead><tr><th scope="col">Method</th><th scope="col">Mechanics</th><th scope="col">Optics</th><th scope="col">Thermal</th><th scope="col">Material</th><th scope="col">Cat. Macro</th></tr></thead><tbody><tr><th scope="row">Wan2.2</th><td>0.3833</td><td>0.5867</td><td>0.2000</td><td><b>0.3250</b></td><td>0.3737</td></tr><tr><th scope="row">Wan2.2 + PhyMem</th><td><b>0.4250</b></td><td><b>0.6000</b></td><td><b>0.3000</b></td><td>0.2917</td><td><b>0.4042</b></td></tr><tr><th scope="row">VideoREPA</th><td>0.2917</td><td>0.4333</td><td>0.2444</td><td>0.2833</td><td>0.3132</td></tr><tr><th scope="row">PhyGDPO</th><td>0.3417</td><td>0.5467</td><td>0.1556</td><td>0.2500</td><td>0.3235</td></tr></tbody></table></div><div class="scrolltable" tabindex="0" role="region" aria-label="A11 · PhyGenBench by stage"><table><caption>A11 · PhyGenBench by stage</caption><thead><tr><th scope="col">Method</th><th scope="col">Stage 1</th><th scope="col">Stage 2</th><th scope="col">Stage 3</th><th scope="col">Combined</th></tr></thead><tbody><tr><th scope="row">Wan2.2</th><td>0.4854</td><td>0.3271</td><td>0.4417</td><td>0.3979</td></tr><tr><th scope="row">Wan2.2 + PhyMem</th><td><b>0.4958</b></td><td><b>0.3438</b></td><td><b>0.4625</b></td><td><b>0.4229</b></td></tr><tr><th scope="row">VideoREPA</th><td>0.4083</td><td>0.2271</td><td>0.4479</td><td>0.3250</td></tr><tr><th scope="row">PhyGDPO</th><td>0.4354</td><td>0.2563</td><td>0.4188</td><td>0.3479</td></tr></tbody></table></div><p>All four systems use the same 160 prompts. Combined averages the per-prompt scores after rounding each prompt’s mean stage score on the 0–3 scale and dividing by three. The first two rows isolate the effect of PhyMem on Wan2.2. VideoREPA uses CogVideoX-5B and PhyGDPO uses Wan2.1-1.3B. Bold values compare the two Wan2.2 rows.</p></div></details>
+</div></section>
+<footer class="end"><b>PhyMem</b><a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a><a href="https://github.com/ShPhoebus/PhyMem">GitHub</a><button class="cite" aria-haspopup="dialog" title="Copy BibTeX">Cite</button><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog id="citation" aria-labelledby="citeHeading">
+  <div class="citeHead"><h2 id="citeHeading">Cite PhyMem</h2><button id="dismiss" aria-label="Close citation">×</button></div>
+  <textarea id="bib" spellcheck="false" readonly aria-label="BibTeX citation">@inproceedings{li2027phymem,
+  title  = {{PhyMem}: Retrieved Predictive Memories for Physically Plausible Video Generation},
+  author = {Li, Tianyi and Fang, Zhengyu and Zhang, Xiaoge and
+            Tang, Kaiyu and Chen, Huiyuan and Chen, Yuzhong and
+            Jiang, Zhimeng and Li, Yuanxi and Li, Jing},
+  booktitle = {International Conference on Learning Representations},
+  year   = {2027},
+  url    = {https://openreview.net/forum?id=ugQBs0hXdx}
+}</textarea>
+  <div class="citeFoot"><span id="copyStatus" role="status"></span><button id="copyAgain">Copy BibTeX</button></div>
+</dialog>
+<script defer src="citation.js"></script>
+<script src="gallery.js"></script>
+<script src="method.js?v=12"></script>
+<script src="lab.js"></script>
+</html>
