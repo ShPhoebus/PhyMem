@@ -17,11 +17,11 @@
 
 <p align="center">
   <a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a> &nbsp; · &nbsp;
-  Project Page (coming soon) &nbsp; · &nbsp;
+  <a href="https://shphoebus.github.io/PhyMem/">Project Page</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
-When a basketball drops through a hoop, how should the net move? **PhyMem** retrieves real videos that match the prompt and uses their motion to guide generation. It pools features from a frozen V-JEPA2 encoder into 200 tokens per clip. A lightweight adapter maps these tokens to additional keys and values for Wan’s self-attention.
+**PhyMem** uses motion from real videos to make text-to-video generation more physically plausible. It retrieves clips whose captions match the prompt and pools features from a frozen V-JEPA2 encoder into 200 memory tokens per clip. A lightweight adapter supplies these tokens as additional keys and values to Wan’s self-attention.
 
 [![PhyMem architecture. A text prompt retrieves reference clips. V-JEPA2 encodes them and a trainable memory module supplies extra keys and values to the frozen video generator.](assets/architecture.png)](assets/architecture.png)
 
@@ -49,7 +49,7 @@ export WAN_CHECKPOINT_DIR=/path/to/Wan2.1-T2V-1.3B
 
 cd phymem_inference
 python generate.py --native-no-ref --no_ref \
-  --prompt "A basketball drops through a hoop, pulling the net downward." \
+  --prompt "A hand draws a curved line on a blackboard with white chalk." \
   --seed 42 --frames 33 --steps 40 --output outputs/wan.mp4
 ```
 
@@ -67,7 +67,7 @@ export CAPTIONS_CSV=/path/to/openvidhd_captions.csv
 export FAISS_INDEX_DIR=/path/to/faiss_index
 
 python generate.py --retrieval-method faiss --top_k 3 \
-  --prompt "A basketball drops through a hoop, pulling the net downward." \
+  --prompt "A hand draws a curved line on a blackboard with white chalk." \
   --seed 42 --frames 33 --steps 40 --output outputs/phymem.mp4
 ```
 
