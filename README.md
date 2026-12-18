@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a> &nbsp; · &nbsp;
+  arXiv coming soon &nbsp; · &nbsp;
   <a href="https://shphoebus.github.io/PhyMem/">Project Page</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
@@ -92,7 +92,6 @@ Run the offline checks from the repository root with `python -m unittest discove
             Tang, Kaiyu and Chen, Huiyuan and Chen, Yuzhong and
             Jiang, Zhimeng and Li, Yuanxi and Li, Jing},
   booktitle = {International Conference on Learning Representations},
-  year   = {2027},
-  url    = {https://openreview.net/forum?id=ugQBs0hXdx}
+  year   = {2027}
 }
 ```
