@@ -73,6 +73,9 @@ figure,.viewer nav button,.diagram,.part video{border-radius:4px}
 
 .publication{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px 22px;margin-top:17px}
 .publication strong{color:#1b426e;font:600 17px/1.45 system-ui,sans-serif;letter-spacing:-.02em}
+.paper-status{color:#52606d;white-space:nowrap}
+.refs .paper-status{font-size:clamp(14px,2vw,15px)}
+.end{flex-wrap:wrap}
 .publication .refs{padding-left:22px;border-left:1px solid #bbc5cf}
 .front .aff span,.front .names span{white-space:nowrap}
 .front .aff{row-gap:3px}

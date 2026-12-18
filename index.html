@@ -6,13 +6,13 @@
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="lab.css">
 <link rel="stylesheet" href="paper.css">
-<link rel="stylesheet" href="type.css?v=11">
+<link rel="stylesheet" href="type.css?v=23">
 <link rel="stylesheet" href="comparison.css?v=12">
 <main id="top">
 <header><div class="logo"><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><g fill="#184cfa"><circle cx="4" cy="5" r="3.3" opacity=".2"/><circle cx="10" cy="12" r="3.6" opacity=".35"/><circle cx="15" cy="24" r="4" opacity=".5"/><circle cx="21" cy="14" r="4.4" opacity=".68"/><circle cx="29" cy="8" r="4.8" opacity=".83"/><circle cx="38" cy="7" r="5.5"/></g></svg>PhyMem</div><div class="links"><a class="wideLink" href="#examples">Examples</a><a href="#method">Method</a><a class="wideLink" href="#architecture">Architecture</a><a href="#results">Results</a><a href="#film">Watch film</a></div></header>
 <section class="front">
 <h1>PhyMem: Retrieved Predictive Memories<br> for Physically Plausible Video Generation</h1>
-<div class="publication"><strong>Accepted at ICLR 2027</strong><div class="refs"><a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a>
+<div class="publication"><strong>Accepted at ICLR 2027</strong><div class="refs"><span class="paper-status">arXiv coming soon</span>
 <a href="https://github.com/ShPhoebus/PhyMem">GitHub</a><button class="cite" aria-haspopup="dialog" title="Copy BibTeX">Cite</button></div></div>
 
 <div class="credits"><div class="byline"><div class="names" aria-label="Authors"><span>Tianyi Li<sup>1</sup></span><span>Zhengyu Fang<sup>1</sup></span><span>Xiaoge Zhang<sup>1</sup></span><span>Kaiyu Tang<sup>1</sup></span><span>Huiyuan Chen<sup>1</sup></span><span>Yuzhong Chen<sup>2</sup></span><span>Zhimeng Jiang<sup>3</sup></span><span>Yuanxi Li<sup>1</sup></span><span>Jing Li<sup>1</sup></span></div>
@@ -22,7 +22,7 @@
 
 </section>
 <section id="film" aria-label="PhyMem in a minute">
-<video controls playsinline preload="metadata" aria-label="PhyMem overview" src="assets/phymem-v13.mp4" poster="assets/cover-v11.jpg"></video>
+<video controls playsinline preload="metadata" aria-label="PhyMem overview" src="assets/phymem-v23.mp4" poster="assets/cover-v23.jpg"></video>
 <button type="button" class="startFilm" aria-label="Play PhyMem in a minute" hidden><span><svg aria-hidden="true" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20"/><path fill="white" d="M16 11.5 29 20 16 28.5Z"/></svg>PhyMem in a minute</span></button>
 </section>
 <section class="showcase" id="examples">
@@ -147,7 +147,7 @@
 <p>Cat. Macro is the mean of the four domain scores. All scores range from 0 to 1. Bold marks the highest score in each column within each block.</p></div></details>
 <details><summary><span>Wan2.2, VideoREPA and PhyGDPO</span><small>Tables A10 &amp; A11</small></summary><div class="sub"><div class="scrolltable" tabindex="0" role="region" aria-label="A10 · PhyGenBench by domain"><table><caption>A10 · PhyGenBench by domain</caption><thead><tr><th scope="col">Method</th><th scope="col">Mechanics</th><th scope="col">Optics</th><th scope="col">Thermal</th><th scope="col">Material</th><th scope="col">Cat. Macro</th></tr></thead><tbody><tr><th scope="row">Wan2.2</th><td>0.3833</td><td>0.5867</td><td>0.2000</td><td><b>0.3250</b></td><td>0.3737</td></tr><tr><th scope="row">Wan2.2 + PhyMem</th><td><b>0.4250</b></td><td><b>0.6000</b></td><td><b>0.3000</b></td><td>0.2917</td><td><b>0.4042</b></td></tr><tr><th scope="row">VideoREPA</th><td>0.2917</td><td>0.4333</td><td>0.2444</td><td>0.2833</td><td>0.3132</td></tr><tr><th scope="row">PhyGDPO</th><td>0.3417</td><td>0.5467</td><td>0.1556</td><td>0.2500</td><td>0.3235</td></tr></tbody></table></div><div class="scrolltable" tabindex="0" role="region" aria-label="A11 · PhyGenBench by stage"><table><caption>A11 · PhyGenBench by stage</caption><thead><tr><th scope="col">Method</th><th scope="col">Stage 1</th><th scope="col">Stage 2</th><th scope="col">Stage 3</th><th scope="col">Combined</th></tr></thead><tbody><tr><th scope="row">Wan2.2</th><td>0.4854</td><td>0.3271</td><td>0.4417</td><td>0.3979</td></tr><tr><th scope="row">Wan2.2 + PhyMem</th><td><b>0.4958</b></td><td><b>0.3438</b></td><td><b>0.4625</b></td><td><b>0.4229</b></td></tr><tr><th scope="row">VideoREPA</th><td>0.4083</td><td>0.2271</td><td>0.4479</td><td>0.3250</td></tr><tr><th scope="row">PhyGDPO</th><td>0.4354</td><td>0.2563</td><td>0.4188</td><td>0.3479</td></tr></tbody></table></div><p>All four systems use the same 160 prompts. Combined averages the per-prompt scores after rounding each prompt’s mean stage score on the 0–3 scale and dividing by three. The first two rows isolate the effect of PhyMem on Wan2.2. VideoREPA uses CogVideoX-5B and PhyGDPO uses Wan2.1-1.3B. Bold values compare the two Wan2.2 rows.</p></div></details>
 </div></section>
-<footer class="end"><b>PhyMem</b><a href="https://openreview.net/forum?id=ugQBs0hXdx">Paper</a><a href="https://github.com/ShPhoebus/PhyMem">GitHub</a><button class="cite" aria-haspopup="dialog" title="Copy BibTeX">Cite</button><a href="#top">Back to top ↑</a></footer>
+<footer class="end"><b>PhyMem</b><span class="paper-status">arXiv coming soon</span><a href="https://github.com/ShPhoebus/PhyMem">GitHub</a><button class="cite" aria-haspopup="dialog" title="Copy BibTeX">Cite</button><a href="#top">Back to top ↑</a></footer>
 </main>
 <dialog id="citation" aria-labelledby="citeHeading">
   <div class="citeHead"><h2 id="citeHeading">Cite PhyMem</h2><button id="dismiss" aria-label="Close citation">×</button></div>
@@ -157,8 +157,7 @@
             Tang, Kaiyu and Chen, Huiyuan and Chen, Yuzhong and
             Jiang, Zhimeng and Li, Yuanxi and Li, Jing},
   booktitle = {International Conference on Learning Representations},
-  year   = {2027},
-  url    = {https://openreview.net/forum?id=ugQBs0hXdx}
+  year   = {2027}
 }</textarea>
   <div class="citeFoot"><span id="copyStatus" role="status"></span><button id="copyAgain">Copy BibTeX</button></div>
 </dialog>

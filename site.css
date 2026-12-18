@@ -77,7 +77,6 @@ footer{padding-bottom:52px}
  .story p{font-size:15px}
  .links{gap:9px}
 }
-@media(max-width:360px){.links a[href*="openreview"]{display:none}}
 .methodView:before{mask-image:linear-gradient(to right,transparent,#000 8%,#000 92%,transparent)}
 html{scroll-padding:0}
 #results,#film{scroll-margin-top:20px}
