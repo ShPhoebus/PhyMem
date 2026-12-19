@@ -5,11 +5,6 @@
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 <p align="center">
-  Tianyi Li · Zhengyu Fang · Xiaoge Zhang · Kaiyu Tang · Huiyuan Chen<br>
-  Yuzhong Chen · Zhimeng Jiang · Yuanxi Li · Jing Li
-</p>
-
-<p align="center">
   arXiv coming soon &nbsp; · &nbsp;
   <a href="https://shphoebus.github.io/PhyMem/">Project Page</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
