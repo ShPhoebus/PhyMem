@@ -14,7 +14,7 @@ header{padding:0 0 14px}
 .byline{display:contents}
 .names{grid-column:1/-1;gap:4px 18px;font-size:17px;letter-spacing:-.015em;font-weight:600}
 sup,.aff sup{color:#65707b}
-.aff{margin:0;color:#4d585c;font-size:15px;gap:5px 18px}
+.aff{margin:0;color:#66717a;font-size:14px;gap:5px 18px}
 .refs{gap:20px;justify-self:start}
 .refs a,.refs a:first-child,.refs button{padding:0;background:none;color:#214e8e;border:none;border-radius:0;font-size:15px;font-weight:600;line-height:1.55;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#98b2c9;text-underline-offset:4px;white-space:nowrap}
 .end button{font-weight:600}
@@ -42,9 +42,9 @@ figure,.viewer nav button,.diagram,.part video{border-radius:4px}
 #bib{width:100%;display:block;border:1px solid var(--line);background:#f4f4f1;font:14px/1.55 Consolas,monospace;padding:16px;color:#263846;margin:20px 0;height:min(290px,50vh);resize:vertical;overflow-wrap:anywhere}
 #copyAgain{padding:9px 15px;background:#204981;color:white;font-size:15px;border-radius:5px;flex-shrink:0}
 #copyStatus{color:#215e55;font-size:14px}
-@media(max-width:1020px){.names{gap:6px 14px;font-size:16px}.front h1{font-size:4.5vw}.credits{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 22px}.aff{font-size:14px}.story h2{font-size:4.4vw}}
+@media(max-width:1020px){.names{gap:6px 14px;font-size:16px}.front h1{font-size:4.5vw}.credits{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 22px}.aff{font-size:13px}.story h2{font-size:4.4vw}}
 @media(max-width:760px){.front{margin:22px 0 16px}.front h1{font-size:4.67vw}.front h1 br{display:block}.front p{margin-top:19px}.credits{margin-top:15px}.names{gap:5px 12px;font-size:15px}.story h2{font-size:clamp(25px,6.8vw,38px);margin-bottom:10px}.word{font-size:22px}.note strong{font-size:23px}.aff{gap:4px 10px}.part p{font-size:16px}.eyebrow{font-size:14px}.links a,.links a:last-child{font-size:13px}.logo{font-size:20px}.logo svg{width:25px}}
-@media(max-width:600px){main{width:92%}.front h1{font-size:clamp(26px,7.4vw,42px);line-height:1.09;text-wrap:balance}.front h1 br{display:none}.names{font-size:14px}.aff{font-size:13px}.refs a,.refs a:first-child,.refs button{font-size:14px}.front p{font-size:17px}.links{gap:12px}.links a,.links a:last-child{font-size:12px}#citation{padding:18px 14px}#bib{height:min(370px,53vh);font-size:13px;padding:10px}.citeFoot{gap:6px}#copyAgain{padding:8px 11px}#copyStatus{font-size:13px}.end{gap:12px}}
+@media(max-width:600px){main{width:92%}.front h1{font-size:clamp(26px,7.4vw,42px);line-height:1.09;text-wrap:balance}.front h1 br{display:none}.names{font-size:14px}.refs a,.refs a:first-child,.refs button{font-size:14px}.front p{font-size:17px}.links{gap:12px}.links a,.links a:last-child{font-size:12px}#citation{padding:18px 14px}#bib{height:min(370px,53vh);font-size:13px;padding:10px}.citeFoot{gap:6px}#copyAgain{padding:8px 11px}#copyStatus{font-size:13px}.end{gap:12px}}
 @media(max-height:575px) and (orientation:landscape){.story h2{font-size:26px}.word{font-size:20px}}
 @media(max-width:380px){.names{font-size:13px}.links{gap:7px}.end{gap:9px}.end b{display:none}}
 
@@ -83,7 +83,6 @@ figure,.viewer nav button,.diagram,.part video{border-radius:4px}
   .publication{margin-top:14px;gap:7px 12px}
   .publication .refs{padding-left:12px;gap:14px}
   .publication strong{font-size:15px}
-  .front .aff{font-size:14px}
   .startFilm span{bottom:8%}
 }
 @media(max-width:430px){
