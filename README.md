@@ -5,7 +5,7 @@
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 <p align="center">
-  arXiv coming soon &nbsp; · &nbsp;
+  <a href="https://arxiv.org/abs/2612.38532">arXiv</a> &nbsp; · &nbsp;
   <a href="https://shphoebus.github.io/PhyMem/">Project Page</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
@@ -81,6 +81,10 @@ Run the offline checks from the repository root with `python -m unittest discove
             Tang, Kaiyu and Chen, Huiyuan and Chen, Yuzhong and
             Jiang, Zhimeng and Li, Yuanxi and Li, Jing},
   booktitle = {International Conference on Learning Representations},
-  year   = {2027}
+  year   = {2027},
+  eprint = {2612.38532},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  url    = {https://arxiv.org/abs/2612.38532}
 }
 ```
